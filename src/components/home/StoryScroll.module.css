@@ -1,0 +1,504 @@
+/*
+ * The base style is the last scene and a plain list of captions. The film
+ * (a stage that stays on screen while the reader scrolls) is only added
+ * where the browser supports scroll-driven animations and the reader has
+ * not asked for reduced motion.
+ */
+
+.story {
+  padding-top: var(--space-16);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+    gap: var(--space-14);
+  }
+}
+
+.captions {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.number {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.captionText {
+  display: grid;
+  gap: var(--space-1-5);
+  color: var(--color-ink-2);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+.captionTitle {
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  line-height: 1.25;
+}
+
+.dots {
+  display: none;
+}
+
+/* The picture: a field where articles are cards. */
+.field {
+  position: relative;
+  overflow: hidden;
+  height: min(82vw, 440px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: radial-gradient(circle at 1px 1px, var(--color-line) 1px, transparent 0) 0 0 / 22px 22px, var(--color-surface);
+}
+
+@media (min-width: 1024px) {
+  .field {
+    height: min(68vh, 560px);
+  }
+}
+
+.chip {
+  position: absolute;
+  top: var(--y2);
+  left: var(--x2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  width: var(--w2);
+  min-width: 0;
+  margin-left: 3%;
+  padding: var(--space-1-5) var(--space-2-5);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-chip);
+  background: var(--chip-tint);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--text-2xs);
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: var(--o2);
+}
+
+.chipDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--chip-accent);
+}
+
+.chipOutlet {
+  flex: none;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.chipLine {
+  flex: 1 1 auto;
+  max-width: var(--bar);
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+}
+
+.frames,
+.missing {
+  position: absolute;
+  right: 3%;
+  display: grid;
+  gap: var(--space-2);
+  width: 38%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-float);
+}
+
+.frames {
+  top: 4%;
+}
+
+.missing {
+  bottom: 5%;
+}
+
+.panelTitle {
+  color: var(--color-ink-3);
+  font-size: var(--text-2xs);
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-2xs);
+}
+
+.frameName {
+  color: var(--color-ink);
+}
+
+.frameShare {
+  color: var(--color-ink-3);
+}
+
+.frameTrack {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.frameFill {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
+
+.labels {
+  position: absolute;
+  top: 50%;
+  right: 3%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1-5);
+  width: 38%;
+}
+
+.label {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.missingLine {
+  display: block;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+}
+
+.missingLine[data-short] {
+  width: 60%;
+}
+
+/* The film. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story {
+      /* The taller the section, the slower the film runs. */
+      height: 460vh;
+      padding-top: 0;
+      view-timeline: --story block;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 100vh;
+      height: 100svh;
+      padding-top: var(--header-height);
+    }
+
+    .inner {
+      width: 100%;
+    }
+
+    /* The heading stands still with the stage, so its own scroll effect would stop halfway. */
+    .story :global(.wipe) {
+      animation: none;
+    }
+
+    .captions {
+      grid-template-areas: "scene";
+      min-height: 9.5em;
+    }
+
+    .caption {
+      grid-area: scene;
+      animation: caption linear both;
+      animation-timeline: --story;
+    }
+
+    .caption[data-scene="0"] {
+      animation-name: caption-first;
+      animation-range: contain 0% contain 25%;
+    }
+
+    .caption[data-scene="1"] {
+      animation-range: contain 25% contain 50%;
+    }
+
+    .caption[data-scene="2"] {
+      animation-range: contain 50% contain 75%;
+    }
+
+    .caption[data-scene="3"] {
+      animation-name: caption-last;
+      animation-range: contain 75% contain 100%;
+    }
+
+    .dots {
+      display: flex;
+      gap: var(--space-2);
+      margin: var(--space-6) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dot {
+      width: 28px;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--color-line-strong);
+      animation: dot linear both;
+      animation-timeline: --story;
+    }
+
+    .dot[data-scene="0"] {
+      animation-range: contain 0% contain 6%;
+    }
+
+    .dot[data-scene="1"] {
+      animation-range: contain 25% contain 31%;
+    }
+
+    .dot[data-scene="2"] {
+      animation-range: contain 50% contain 56%;
+    }
+
+    .dot[data-scene="3"] {
+      animation-range: contain 75% contain 81%;
+    }
+
+    /* Each article card travels: scattered, gathered, lined up. */
+    .chip {
+      animation: journey linear both;
+      animation-timeline: --story;
+      /* The cards start flying in while the stage scrolls into view, so it is never empty. */
+      animation-range: entry calc(40% + var(--delay) * 40%) contain 75%;
+    }
+
+    .chipDot {
+      animation: dot-color linear both;
+      animation-timeline: --story;
+      animation-range: contain 26% contain 44%;
+    }
+
+    .frames {
+      animation: panel linear both;
+      animation-timeline: --story;
+      animation-range: contain 54% contain 62%;
+    }
+
+    .frameFill {
+      animation: grow linear both;
+      animation-timeline: --story;
+      animation-range: contain 58% contain 72%;
+    }
+
+    .label {
+      animation: stamp linear both;
+      animation-timeline: --story;
+    }
+
+    .label[data-index="0"] {
+      animation-range: contain 77% contain 82%;
+    }
+
+    .label[data-index="1"] {
+      animation-range: contain 81% contain 86%;
+    }
+
+    .label[data-index="2"] {
+      animation-range: contain 85% contain 90%;
+    }
+
+    .missing {
+      animation: panel linear both;
+      animation-timeline: --story;
+      animation-range: contain 89% contain 97%;
+    }
+
+    @media (max-width: 1023px) {
+      .inner {
+        gap: var(--space-4);
+      }
+
+      .text {
+        order: 2;
+      }
+
+      .visual {
+        order: 1;
+      }
+
+      .field {
+        height: min(48svh, 420px);
+      }
+
+      .captions {
+        margin-top: var(--space-3);
+      }
+
+      /* Less room on a phone: a smaller chart, the labels under it and the last card left out. */
+      .frames .panelTitle,
+      .frameShare {
+        display: none;
+      }
+
+      .labels {
+        top: auto;
+        bottom: 5%;
+      }
+
+      .missing {
+        display: none;
+      }
+    }
+  }
+}
+
+@keyframes caption-first {
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+}
+
+@keyframes caption {
+  0% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  20%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+}
+
+@keyframes caption-last {
+  0% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  20% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes dot {
+  from {
+    background: var(--color-line-strong);
+  }
+  to {
+    background: var(--color-accent);
+  }
+}
+
+@keyframes journey {
+  0% {
+    top: var(--y0);
+    left: var(--x0);
+    width: 20%;
+    background: var(--color-bg);
+    opacity: 0;
+    scale: 0.4;
+  }
+  10% {
+    opacity: 1;
+    scale: 1;
+  }
+  36% {
+    top: var(--y0);
+    left: var(--x0);
+    background: var(--color-bg);
+  }
+  60%,
+  70% {
+    top: var(--y1);
+    left: var(--x1);
+    width: 20%;
+    background: var(--chip-tint);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    top: var(--y2);
+    left: var(--x2);
+    width: var(--w2);
+    background: var(--chip-tint);
+    opacity: var(--o2);
+  }
+}
+
+@keyframes dot-color {
+  from {
+    background: var(--color-line-strong);
+  }
+}
+
+@keyframes panel {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.7;
+    rotate: -10deg;
+  }
+}

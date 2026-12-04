@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import { AskForm } from "@/components/home/AskForm";
-import { ClusterField } from "@/components/home/ClusterField";
+import { StoryScroll } from "@/components/home/StoryScroll";
 import { Headline } from "@/components/home/Headline";
 import { PointerLight } from "@/components/home/PointerLight";
 import { UpdatedTime } from "@/components/home/UpdatedTime";
@@ -24,12 +24,6 @@ import styles from "./page.module.css";
 const HERO_LINES = ["Vi analyserar", "dagens heta", "nyhetsämnen."];
 const SUGGESTIONS = ["Vad är viktigast i dag?", "Vem leder regeringsbildningen?", "Varför stiger inflationen?"];
 const FILTERS: ("alla" | TopicCategory)[] = ["alla", "inrikes", "utrikes", "ekonomi", "politik"];
-
-const STEPS = [
-  { title: "Vi hittar ämnena", text: "som många medier skriver om just nu." },
-  { title: "Vi jämför", text: "hur medierna beskriver dem, artikel för artikel." },
-  { title: "Du får helheten", text: "med källor och osäkerheter tydligt märkta." },
-] as const;
 
 /** Every topic takes turns, so the ticker mixes outlets and topics. */
 function tickerItems(topics: Topic[]): TickerItem[] {
@@ -213,31 +207,12 @@ export default async function HomePage() {
             </div>
           </section>
 
-          <section className={`container-wide ${styles.how}`} aria-labelledby="sa-funkar-det">
-            <div className={styles.howText}>
-              <SectionHeading id="sa-funkar-det">Så funkar det</SectionHeading>
-              <ol className={styles.steps}>
-                {STEPS.map((step, index) => (
-                  <li key={step.title} className={`reveal ${styles.step}`}>
-                    <span className={`mono stamp ${styles.stepNumber}`} aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className={styles.stepText}>
-                      <strong>{step.title}</strong> {step.text}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p className={styles.rules}>
-                Ett ämne kommer med när minst fem oberoende källor från minst tre mediehus skriver om det inom två
-                dygn, och minst ett rikstäckande medium bevakar det.
-              </p>
-              <Link href="/metod" className={styles.textLink}>
-                Läs hur vi arbetar
-              </Link>
-            </div>
-            <ClusterField />
-          </section>
+          <StoryScroll />
+          <p className={`container-wide ${styles.storyLink}`}>
+            <Link href="/metod" className={styles.textLink}>
+              Läs hur vi arbetar
+            </Link>
+          </p>
 
           <div className={`container-wide tilt-group ${styles.signupRow}`}>
             <section className={`tilt-in ${styles.betaCard}`} aria-labelledby="betan">

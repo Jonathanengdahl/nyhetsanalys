@@ -455,3 +455,7 @@
   letter-spacing: var(--display-tracking);
   line-height: var(--display-leading);
 }
+
+.storyLink {
+  margin-top: var(--space-6);
+}

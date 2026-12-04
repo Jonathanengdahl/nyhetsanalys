@@ -43,7 +43,7 @@ Målet är att det ska vara lugnt att läsa och lätt att skumma. Texten är huv
 
 - Animationerna visar vad som händer: orden i rubriken landar ett i taget från oskärpa, artiklar samlas till ämnen, siffror rullar fram, staplar växer och avsnitt glider in när man scrollar.
 - På ämnessidorna loopar ingenting. På startsidan loopar bara ljuset bakom rubriken, Live-pricken, medieremsan och bilden där artiklar samlas till ämnen. Knappen i medieremsan pausar alla, och remsan stannar när man pekar på den.
-- Bilden där artiklar samlas till ämnen spelas upp när den scrollas fram.
+- Så funkar det på startsidan är en kort film som styrs av scrollen (`StoryScroll`, 2026-12-04). Scenen står still medan läsaren scrollar igenom fyra steg: artiklarna kommer in, samlas till ämnen, ett ämne ställs upp artikel för artikel med staplar, och märkningarna stämplas fram. Texten byter steg i takt med bilden. Utan stöd för scrollstyrda animationer, eller med minskad rörelse, är stegen en vanlig lista och bilden visar sista scenen.
 - Sidbyten glider framåt eller bakåt (React `ViewTransition`), och sidhuvudet står still. Ämnets rubrik flyger från listan på startsidan till ämnessidan.
 - Chattpanelen glider in från sidan på datorn och nerifrån på mobilen. En liten lysande prick andas medan svaret skrivs.
 - Grundstilen är slutläget, så allt syns när animationer är avstängda. Med `prefers-reduced-motion` stängs all rörelse av.
