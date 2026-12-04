@@ -62,6 +62,18 @@ Målet är att sidan ska kännas levande utan att störa läsningen. Allt här �
 - På breda skärmar är brödtexten 18 px med radavstånd 1,6, och delarna på ämnessidan har mer luft emellan.
 - Hettakurvor per ämne i listan väntar tills insamlingen ger riktiga tidpunkter för artiklarna. Vi ritar inga påhittade kurvor.
 
+## Mer rörelse när man scrollar (2026-12-04)
+
+Allt styrs av scrollen och spelas aldrig upp av sig självt, så inget loopar. Varje effekt är klar innan delen är helt i bild, så ingen text rör sig medan den läses. Finns bara i webbläsare som stöder scrollstyrda animationer (`animation-timeline`). Andra visar slutläget direkt.
+
+- Starten på sidan lyfter och tonar bort när man scrollar vidare (`scroll-away`): textdelen på startsidan och rubriken på ämnessidan.
+- Ljuset och rutnätet bakom startsidan rör sig långsammare än sidan (`parallax-slow`), vilket ger djup.
+- Rubrikerna på delarna ritas fram från vänster (`wipe`), följt av accentlinjen.
+- Dagens största ämne zoomar in (`zoom-in`). Anmälningskorten fälls upp i 3D (`tilt-in` i en `tilt-group`), liksom korten i Det här saknas.
+- Fakta, förklaringsmodeller, artiklarna i Så vinklade medierna och analysen av varje artikel kommer in växelvis från vänster och höger (`slide-alt`).
+- Prickarna i perspektivpanelen flyger från mitten till sin plats (`fly-in`).
+- Stegnumren i Så funkar det poppar fram (`stamp`).
+
 ## Var det finns
 
 - `src/styles/tokens.css`: alla färger, typsnitt, avstånd och radier.

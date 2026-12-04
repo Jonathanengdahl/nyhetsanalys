@@ -105,7 +105,7 @@ export function FactsSection({ topic, ...depth }: { topic: Topic } & Depth) {
       <p className={styles.intro}>
         Siffror ändras ofta de första dagarna. Varje uppgift har en märkning, så att du ser hur säker den är.
       </p>
-      <div className={styles.list}>
+      <div className={`slide-alt ${styles.list}`}>
         {topic.facts.map((fact) => (
           <article key={fact.title} className={`reveal ${styles.item}`}>
             <UncertaintyBadge label={fact.label} className="stamp" />
@@ -146,7 +146,7 @@ export function ModelsSection({ topic, ...depth }: { topic: Topic } & Depth) {
         En förklaringsmodell är en tolkning, inte ett bevisat orsakssamband. Flera kan gälla samtidigt och ingen
         förklarar allt. Därför visar vi vad som talar för och emot varje modell.
       </p>
-      <div className={styles.list}>
+      <div className={`slide-alt ${styles.list}`}>
         {topic.models.items.map((model) => (
           <article key={model.name} className={`reveal ${styles.item} ${styles.gap10}`}>
             <h3 className={styles.itemTitle}>{model.name}</h3>
@@ -238,13 +238,13 @@ export function NumbersSection({ topic, ...depth }: { topic: Topic } & Depth) {
 export function MissingSection({ topic, ...depth }: { topic: Topic } & Depth) {
   const gloss = glosser(topic, "saknas");
   return (
-    <section className={styles.section} {...depth}>
+    <section className={`tilt-group ${styles.section}`} {...depth}>
       <SectionHeading id="det-som-saknas">Det här saknas i debatten</SectionHeading>
       <p className={styles.intro}>
         Frågor som är viktiga för att förstå händelsen men som knappt tas upp i de artiklar vi har analyserat.
       </p>
       {topic.missing.map((item) => (
-        <article key={item.title} className={`reveal ${styles.missing}`}>
+        <article key={item.title} className={`tilt-in ${styles.missing}`}>
           <h3 className={styles.itemTitle}>{item.title}</h3>
           <p className={styles.bodyText}>{gloss(item.text)}</p>
           {item.note && <p className={styles.missingNote}>{item.note}</p>}
@@ -271,7 +271,11 @@ export function PanelSection({ topic, ...depth }: { topic: Topic } & Depth) {
         <span className={styles.plotLeft}>Vänster</span>
         <span className={styles.plotRight}>Höger</span>
         {topic.panel.items.map((voice) => (
-          <span key={voice.name} className={styles.plotPoint} style={{ left: voice.x, top: voice.y, ...accentStyle(voice.accent) }}>
+          <span
+            key={voice.name}
+            className={`fly-in ${styles.plotPoint}`}
+            style={{ left: voice.x, top: voice.y, "--to-x": voice.x, "--to-y": voice.y, ...accentStyle(voice.accent) } as CSSProperties}
+          >
             <span className={`cell ${styles.plotPill}`}>
               <span className={styles.voiceDot} />
               {voice.name}

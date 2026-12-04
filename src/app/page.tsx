@@ -111,7 +111,7 @@ export default async function HomePage() {
     <ChatProvider scope="start" label={chat.label} suggestions={SUGGESTIONS} sources={chat.sources}>
       <ViewTransition enter={TRANSITION.enter} exit={TRANSITION.exit} default="none">
         <div className={styles.home} data-motion="running">
-          <div className={styles.backdrop} data-backdrop aria-hidden="true">
+          <div className={`parallax-slow ${styles.backdrop}`} data-backdrop aria-hidden="true">
             <span className={styles.grid} />
             <span className={`anim-aurora ${styles.light} ${styles.lightOne}`} />
             <span className={`anim-aurora ${styles.light} ${styles.lightTwo}`} />
@@ -120,7 +120,7 @@ export default async function HomePage() {
           <PointerLight target="[data-backdrop]" />
 
           <div className={`container-wide ${styles.hero}`}>
-            <section className={styles.heroMain} aria-label="Om tjänsten">
+            <section className={`scroll-away ${styles.heroMain}`} aria-label="Om tjänsten">
               {latest && (
                 <p className={`rise ${styles.live}`} style={{ animationDelay: "60ms" }}>
                   <span className={styles.livePill}>
@@ -194,7 +194,11 @@ export default async function HomePage() {
 
           <section className={`container-wide ${styles.topics}`} aria-labelledby="storst-i-dag">
             <SectionHeading id="storst-i-dag">Dagens största ämne</SectionHeading>
-            {featured && <FeaturedTopic topic={featured} />}
+            {featured && (
+              <div className="zoom-in">
+                <FeaturedTopic topic={featured} />
+              </div>
+            )}
 
             <div className={styles.moreHead}>
               <SectionHeading size="medium" id="fler-amnen">
@@ -215,7 +219,7 @@ export default async function HomePage() {
               <ol className={styles.steps}>
                 {STEPS.map((step, index) => (
                   <li key={step.title} className={`reveal ${styles.step}`}>
-                    <span className={`mono ${styles.stepNumber}`} aria-hidden="true">
+                    <span className={`mono stamp ${styles.stepNumber}`} aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className={styles.stepText}>
@@ -235,8 +239,8 @@ export default async function HomePage() {
             <ClusterField />
           </section>
 
-          <div className={`container-wide ${styles.signupRow}`}>
-            <section className={styles.betaCard} aria-labelledby="betan">
+          <div className={`container-wide tilt-group ${styles.signupRow}`}>
+            <section className={`tilt-in ${styles.betaCard}`} aria-labelledby="betan">
               <SectionHeading id="betan" size="medium">
                 Var med i betan
               </SectionHeading>
@@ -246,7 +250,7 @@ export default async function HomePage() {
               <SignupForm kind="beta" />
             </section>
 
-            <section className={styles.newsletterCard} aria-labelledby="veckobrevet">
+            <section className={`tilt-in ${styles.newsletterCard}`} aria-labelledby="veckobrevet">
               <h2 id="veckobrevet" className={styles.newsletterTitle}>
                 Veckans viktigaste, på fem minuter.
               </h2>

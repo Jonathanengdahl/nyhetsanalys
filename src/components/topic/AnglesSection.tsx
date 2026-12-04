@@ -40,7 +40,7 @@ export function AnglesSection({ topic }: { topic: Topic }) {
       <div className={styles.articles}>
         <h3 className={shared.itemTitle}>Artikel för artikel</h3>
         <p className={shared.small}>Etiketterna visar vad artikeln har som huvudfokus.</p>
-        <ol className={styles.list}>
+        <ol className={`slide-alt ${styles.list}`}>
           {articles.map((article, index) => {
             const focus = mainFocus(topic, index);
             return (

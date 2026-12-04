@@ -38,7 +38,7 @@ export function TopicHero({ topic }: { topic: Topic }) {
 
         {/* The title flies here from the list on the start page (a shared view transition). */}
         <ViewTransition name={topicTitleTransition(topic.slug)} share="morph" default="none">
-          <h1 className={styles.title} data-size={topic.titleSize}>
+          <h1 className={`scroll-away ${styles.title}`} data-size={topic.titleSize}>
             <span className="sr-only">{topic.title}</span>
             {topic.titleLines.map((line) => (
               <span key={line} className={styles.line} aria-hidden="true">

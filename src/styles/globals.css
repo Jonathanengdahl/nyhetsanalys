@@ -577,6 +577,88 @@ details[open] > summary .chev {
   }
 }
 
+/* Scroll-driven keyframes (2026-12-04). They use the individual properties
+ * translate, scale and rotate, so they never fight a transform an element
+ * already has (hover lifts, centring). */
+@keyframes away {
+  to {
+    opacity: 0.3;
+    translate: 0 -64px;
+    scale: 0.96;
+    filter: blur(1.5px);
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 30vh;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(-0.3em 100% -0.3em -0.3em);
+  }
+  to {
+    clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+  }
+}
+
+@keyframes zoomin {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 48px;
+  }
+}
+
+@keyframes tiltin {
+  from {
+    opacity: 0;
+    rotate: x 22deg;
+    translate: 0 56px;
+  }
+}
+
+@keyframes fromleft {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+}
+
+@keyframes fromright {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+  }
+}
+
+@keyframes flyin {
+  from {
+    left: 50%;
+    top: 50%;
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    left: var(--to-x);
+    top: var(--to-y);
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    scale: 1 0.6;
+  }
+}
+
+/* Children of a tilt group turn in 3D, not just squash. */
+.tilt-group {
+  perspective: 1200px;
+}
+
 /* Scroll-driven effects where the browser supports them. */
 @supports (animation-timeline: view()) {
   .progress {
@@ -678,6 +760,66 @@ details[open] > summary .chev {
     animation-delay: 0s !important;
     animation-timeline: view();
     animation-range: cover 30% cover 80%;
+  }
+
+  /* 2026-12-04: more motion on scroll. Each effect ends before the element is
+   * fully on screen, so nothing is half visible while it is being read. */
+
+  /* The start of a page lifts away and softens as the reader scrolls on. */
+  .scroll-away {
+    animation: away linear both;
+    animation-timeline: scroll(root);
+    animation-range: 25vh 110vh;
+  }
+
+  /* Background layers move slower than the page, which gives depth. */
+  .parallax-slow {
+    animation: sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  /* Headings are drawn from left to right. */
+  .wipe {
+    animation: wipe linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 25%;
+  }
+
+  .zoom-in {
+    animation: zoomin linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+
+  .tilt-in {
+    transform-origin: 50% 100%;
+    animation: tiltin linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+
+  /* Items in a list come in from alternate sides. */
+  .slide-alt > .reveal:nth-child(odd) {
+    animation-name: fromleft;
+  }
+
+  .slide-alt > .reveal:nth-child(even) {
+    animation-name: fromright;
+  }
+
+  /* Points on a chart fly from the middle to their place. */
+  .fly-in {
+    animation: flyin linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 45%;
+  }
+
+  .unfold {
+    transform-origin: 50% 0;
+    animation: unfold linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
   }
 }
 

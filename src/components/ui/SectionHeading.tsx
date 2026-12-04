@@ -16,7 +16,7 @@ export function SectionHeading({
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <div className={styles.wrap}>
-      <Heading id={id} className={styles.heading} data-size={size}>
+      <Heading id={id} className={`wipe ${styles.heading}`} data-size={size}>
         {children}
       </Heading>
       <span className={`uline ${styles.line}`} data-size={size} aria-hidden="true" />

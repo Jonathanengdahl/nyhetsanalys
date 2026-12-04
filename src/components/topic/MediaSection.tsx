@@ -119,7 +119,7 @@ export function MediaSection({ topic, "data-depth": depth }: { topic: Topic; "da
 
         <div className={styles.stack10}>
           <h3 className={styles.itemTitle}>Analysen av varje artikel</h3>
-          <div className={styles.articles}>
+          <div className={`slide-alt ${styles.articles}`}>
             {topic.articles.map((article) => (
               <details key={article.outlet + article.title} className={`reveal ${styles.article}`}>
                 <summary className={styles.articleSummary}>
